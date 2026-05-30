@@ -17,9 +17,10 @@ import {
   Warehouse,
   UserCircle,
   Menu,
+  Tag,
 } from "lucide-react";
 
-export type Page = "dashboard" | "barang" | "stok-masuk" | "stok-keluar" | "users" | "profile";
+export type Page = "dashboard" | "kategori" | "barang" | "stok-masuk" | "stok-keluar" | "users" | "profile";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -29,6 +30,7 @@ interface LayoutProps {
 
 const navItems: { page: Page; label: string; icon: React.ReactNode; adminOnly?: boolean }[] = [
   { page: "dashboard", label: "Dashboard", icon: <LayoutDashboard size={18} /> },
+  { page: "kategori", label: "Master Kategori", icon: <Tag size={18} /> },
   { page: "barang", label: "Master Barang", icon: <Package size={18} /> },
   { page: "stok-masuk", label: "Stok Masuk", icon: <ArrowDownToLine size={18} /> },
   { page: "stok-keluar", label: "Stok Keluar", icon: <ArrowUpFromLine size={18} /> },
@@ -37,6 +39,7 @@ const navItems: { page: Page; label: string; icon: React.ReactNode; adminOnly?: 
 
 const pageTitles: Record<Page, string> = {
   dashboard: "Dashboard",
+  kategori: "Master Kategori",
   barang: "Master Barang",
   "stok-masuk": "Stok Masuk",
   "stok-keluar": "Stok Keluar",

@@ -29,6 +29,13 @@ export interface User {
   last_login: string | null;
 }
 
+/** Interface untuk tabel kategori */
+export interface Kategori {
+  kategori_id: number;
+  nama_kategori: string;
+  created_at: string;
+}
+
 /** Interface untuk tabel barang */
 export interface Barang {
   barang_id: number;
@@ -88,6 +95,15 @@ export function createTables(): void {
         created_at TEXT   NOT NULL DEFAULT (datetime('now')),
         updated_at TEXT,
         last_login TEXT
+      );
+    `);
+
+    // Tabel kategori: master data kategori barang
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS kategori (
+        kategori_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama_kategori TEXT    UNIQUE NOT NULL,
+        created_at    TEXT    NOT NULL DEFAULT (datetime('now'))
       );
     `);
 

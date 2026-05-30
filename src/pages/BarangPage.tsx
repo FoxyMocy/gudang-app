@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Pencil, Trash2, Search } from "lucide-react";
 
 interface Barang {
@@ -20,11 +21,16 @@ interface Barang {
   stok: number;
 }
 
+interface KategoriOption {
+  nama_kategori: string;
+}
+
 const emptyForm = { nama_barang: "", sku: "", kategori: "", harga_beli: "", harga_jual: "", deskripsi: "" };
 
 export function BarangPage() {
   const { token, user } = useAuth();
   const [barang, setBarang] = useState<Barang[]>([]);
+  const [kategoriList, setKategoriList] = useState<KategoriOption[]>([]);
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editId, setEditId] = useState<number | null>(null);
@@ -42,7 +48,18 @@ export function BarangPage() {
     setBarang(Array.isArray(data) ? data : []);
   }
 
-  useEffect(() => { if (token) loadBarang(); }, [token, search]);
+  async function loadKategori() {
+    const res = await authFetch("/api/kategori", token!);
+    const data = await res.json();
+    setKategoriList(Array.isArray(data) ? data : []);
+  }
+
+  useEffect(() => {
+    if (token) {
+      loadBarang();
+      loadKategori();
+    }
+  }, [token, search]);
 
   function openCreate() {
     setEditId(null);
@@ -192,7 +209,18 @@ export function BarangPage() {
               </div>
               <div className="space-y-2">
                 <Label>Kategori</Label>
-                <Input value={form.kategori} onChange={(e) => setForm({ ...form, kategori: e.target.value })} />
+                <Select value={form.kategori} onValueChange={(v) => setForm({ ...form, kategori: v })}>
+                  <SelectTrigger><SelectValue placeholder="Pilih kategori" /></SelectTrigger>
+                  <SelectContent>
+                    {kategoriList.length === 0 ? (
+                      <SelectItem value="__none" disabled>Belum ada kategori. Buat dulu di Master Kategori.</SelectItem>
+                    ) : (
+                      kategoriList.map((k) => (
+                        <SelectItem key={k.nama_kategori} value={k.nama_kategori}>{k.nama_kategori}</SelectItem>
+                      ))
+                    )}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

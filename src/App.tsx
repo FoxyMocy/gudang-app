@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { LoginPage } from "@/pages/LoginPage";
 import { DashboardPage } from "@/pages/DashboardPage";
+import { KategoriPage } from "@/pages/KategoriPage";
 import { BarangPage } from "@/pages/BarangPage";
 import { StokMasukPage } from "@/pages/StokMasukPage";
 import { StokKeluarPage } from "@/pages/StokKeluarPage";
@@ -28,6 +29,7 @@ function AppContent() {
 
   const pages: Record<Page, React.ReactNode> = {
     dashboard: <DashboardPage />,
+    kategori: <KategoriPage />,
     barang: <BarangPage />,
     "stok-masuk": <StokMasukPage />,
     "stok-keluar": <StokKeluarPage />,

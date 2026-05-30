@@ -16,6 +16,7 @@ import { handleListBarang, handleDetailBarang, handleCreateBarang, handleUpdateB
 import { handleListStokMasuk, handleCreateStokMasuk, handleDeleteStokMasuk } from "./api/stok-masuk";
 import { handleListStokKeluar, handleCreateStokKeluar, handleDeleteStokKeluar } from "./api/stok-keluar";
 import { handleDashboard } from "./api/dashboard";
+import { handleListKategori, handleCreateKategori, handleUpdateKategori, handleDeleteKategori } from "./api/kategori";
 
 // Inisialisasi database saat server pertama start
 createTables();
@@ -66,6 +67,16 @@ const server = serve({
     },
     "/api/stok-masuk/:id": {
       DELETE: handleDeleteStokMasuk, // hapus transaksi (admin)
+    },
+
+    // ─── Master Kategori ───────────────────────────────────
+    "/api/kategori": {
+      GET: handleListKategori,    // list semua kategori
+      POST: handleCreateKategori, // buat kategori baru (admin)
+    },
+    "/api/kategori/:id": {
+      PUT: handleUpdateKategori,    // edit kategori (admin)
+      DELETE: handleDeleteKategori, // hapus kategori (admin)
     },
 
     // ─── Stok Keluar ───────────────────────────────────────

@@ -1,0 +1,8 @@
+services:
+  gudang-app:
+    build: .
+    ports:
+      - "3082:3082"
+    volumes:
+      - ./data/gudang.db:/app/gudang.db
+    restart: unless-stopped
